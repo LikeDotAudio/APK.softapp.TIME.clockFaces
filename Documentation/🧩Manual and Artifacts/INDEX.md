@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | TIME.clockFaces architecture |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.TIME.clockFaces — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — TIME.clockFaces |
 <!-- /wiki:index -->
