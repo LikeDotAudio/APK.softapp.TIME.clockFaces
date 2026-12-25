@@ -69,6 +69,6 @@ CAUTION: This repository has two checkouts in the monorepo. Commit in one, then 
 ## Limits
 
 - A face shows the current wall time only. It is not a stopwatch or a timer.
-- Zones are fixed offsets from one list. The list has no daylight saving rules.
+- Each zone is a fixed offset from one list. The list has no daylight saving rules.
 - Fonts come from the computer, so digits can look different on each system.
 - The `hmsf` frame count uses 30 frames per second. It is not a locked timecode.
