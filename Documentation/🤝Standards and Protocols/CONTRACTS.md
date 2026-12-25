@@ -27,8 +27,8 @@ interface Zone { label: string; offsetMin: number }
 | Export | Meaning |
 |---|---|
 | `ALL_FACES` | The 13 faces, in `order` |
-| `shared.*` | `ZONES`, `zoneOf`, `offsetLabel`, `offsetRowLabel`, `localOffsetMin`, `zoneIdxForOffset`, `detectZoneIdx`, `parseZone`, `deriveZones`, `zoneTime`, `zoneCal`, `RESOLUTIONS`, `FPS`, `frames`, `formatTime`, `roundRect`, `pad`, `TAU` |
-| `lcd` | Seven-segment renderer namespace; not a face |
+| flat re-export of `shared.ts` | `ZONES`, `WEEKDAY3`, `FACE_API`, `zoneOf`, `offsetLabel`, `offsetRowLabel`, `localOffsetMin`, `zoneIdxForOffset`, `detectZoneIdx`, `parseZone`, `deriveZones`, `zoneTime`, `zoneCal`, `RESOLUTIONS`, `FPS`, `frames`, `formatTime`, `roundRect`, `pad`, `TAU` |
+| `lcd` | Seven-segment renderer namespace (`drawDigit`, `drawLcd`, `lcdWidth`, `LcdStyle`); not a face |
 | each face by name | `analog`, `bigben`, `casio`, `cat`, `digital`, `flip`, `flu`, `horizontal`, `ledring`, `nixie`, `smith`, `timeextreme`, `watch` |
 
 `parseZone` accepts a zone code, a city name, an offset such as `+5:30`, or `UTC` / `GMT`. Any other label gives the local zone.
@@ -65,3 +65,41 @@ Every colour is a `PAL.<name>` from `src/palette.ts`. Use `alpha(colour, a)` for
 |---|---|
 | `npm test` | Strict TypeScript; every face file is in `ALL_FACES`; unique ids; UI order; each face draws at each resolution; no colour outside the palette |
 | `npm run check:twins` | Both monorepo checkouts are on one commit |
+
+## Face table
+
+`ALL_FACES` order is `order` ascending; equal values keep the list order in `src/index.ts`.
+
+| id | label | short | order | fit | Kept at |
+|---|---|---|---|---|---|
+| `digital` | ◷ Digital | H:M | 10 | 0.92 × 0.52 | `src/digital.ts:22` |
+| `casio` | ⌚ Clasio | CSIO | 15 | 1 × 1 | `src/casio.ts:69` |
+| `timeextreme` | ⌚ Time-Extreme | TX-X | 17 | 1 × 1 | `src/timeextreme.ts:89` |
+| `ledring` | ◷ LED Ring | RING | 20 | 1 × 1 | `src/ledring.ts:42` |
+| `analog` | ◴ Analog | ANLG | 30 | 1 × 1 | `src/analog.ts:47` |
+| `flip` | ▤ Flip | FLIP | 40 | 0.96 × 0.5 | `src/flip.ts:86` |
+| `bigben` | ☒ Big Ben | BEN | 50 | 1 × 1 | `src/bigben.ts:98` |
+| `nixie` | 🪔 Nixie Tube | NIX | 55 | 1 × 1 | `src/nixie.ts:147` |
+| `flu` | 💡 VFD Fluorescent | FLU | 58 | 1 × 1 | `src/flu.ts:104` |
+| `cat` | ◕ Cat | CAT | 60 | 0.54 × 1.06 | `src/cat.ts:94` |
+| `horizontal` | 📏 Horizontal Ruler | HORIZ | 60 | 1 × 1 | `src/horizontal.ts:136` |
+| `watch` | ⌚ Luxury Chronograph Watch | WATCH | 65 | 1 × 1 | `src/watch.ts:223` |
+| `smith` | ◎ Smith Chart | SMTH | 90 | 1 × 1 | `src/smith.ts:100` |
+
+## Data contracts
+
+| Contract | Value | Kept at |
+|---|---|---|
+| Zone catalogue row | `ZoneDef { off, code, codes, cities }`, offsets in minutes east of UTC, -720 to 840 | `src/shared.ts:21` |
+| Ambiguous codes | `CST` is both -360 and 480; `parseZone('CST')` gives -360, the first match | `src/shared.ts:30`, `:50`, `:91` |
+| `parseZone` order | code or `codes` part; then city text (3 characters or more); then `+H[:MM]` offset; then `utc`/`gmt`/`zulu`; then local zone | `src/shared.ts:89` |
+| `deriveZones` | each source `label`; with no source, the local zone and UTC | `src/shared.ts:102` |
+| Flip state | `state.flip = { cards: {shown, from, t}[], last }`, 520 ms flip | `src/flip.ts:9` |
+| `check:twins` result | exit 1 when checkouts have different `HEAD`; exit 0 when standalone, when fewer than two checkouts exist, or when only a parent pin differs; checkouts are found by `origin` URL in every `.gitmodules` | `scripts/check-twins.mjs:19` |
+| Submodule | `Smith Chart/` is `APK.softapp.TIME.SmithChart`; it keeps its own contracts | `.gitmodules` |
+
+## Audit coverage
+
+Read in full: `src/shared.ts`, `index.ts`, `palette.ts`, `lcd.ts`, `ledring.ts`, `analog.ts`, `bigben.ts`, `casio.ts`, `cat.ts`, `digital.ts`, `flip.ts`, `flu.ts`, `horizontal.ts`, `smith.ts`, `watch.ts`, both tests, `scripts/check-twins.mjs`, `package.json`, `tsconfig.json`, `display.json`, `.gitmodules`, `README.md`, and the consumer `OS/Footer/clock-faces/build-faces.mjs`.
+
+Read in part only: `src/nixie.ts`, `src/timeextreme.ts` (imports, context reads and definition). Their remaining lines are canvas drawing code. `Smith Chart/` is a separate repository.
