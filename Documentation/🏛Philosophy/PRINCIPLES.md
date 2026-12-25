@@ -14,11 +14,11 @@ in the monorepo's `Documentation/🏛Philosophy/`; this page names what this lib
    (`src/shared.ts:171`). Shared drawing that is not a face has no default export: `src/lcd.ts` is
    re-exported as the `lcd` namespace and kept out of `ALL_FACES` (`src/index.ts`).
 3. **A clock reads a real wall time.** Zones are absolute UTC offsets from one catalogue (`ZONES`,
-   `src/shared.ts:19`); the local zone is matched to it from the DST-aware browser offset
-   (`detectZoneIdx`, `src/shared.ts:82`), and every face reads `zoneTime(z)` (`:105`).
+   `src/shared.ts:22`); the local zone is matched to it from the DST-aware browser offset
+   (`detectZoneIdx`, `src/shared.ts:85`), and every face reads `zoneTime(z)` (`:108`).
 4. **One source, no hand-ported copy.** The OS bundles these files with esbuild rather than keeping
    its own (`PODS/POD.THIN/OS/Footer/clock-faces/build-faces.mjs`, header). Anything both the OS and
-   a face read (e.g. `offsetRowLabel`, `src/shared.ts:70`) lives in `shared.ts` and goes through
+   a face read (e.g. `offsetRowLabel`, `src/shared.ts:73`) lives in `shared.ts` and goes through
    the bundle.
 5. **A face shows the time, not a controller's value.** Stopwatches and timers are a different
    contract and are not faces (`build-faces.mjs`, "WHAT MUST NOT BE ADDED TO THAT LIST").
