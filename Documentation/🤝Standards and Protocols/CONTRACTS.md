@@ -98,8 +98,14 @@ Every colour is a `PAL.<name>` from `src/palette.ts`. Use `alpha(colour, a)` for
 | `check:twins` result | exit 1 when checkouts have different `HEAD`; exit 0 when standalone, when fewer than two checkouts exist, or when only a parent pin differs; checkouts are found by `origin` URL in every `.gitmodules` | `scripts/check-twins.mjs:19` |
 | Submodule | `Smith Chart/` is `APK.softapp.TIME.SmithChart`; it keeps its own contracts | `.gitmodules` |
 
+## Stored values that depend on these faces
+
+| Contract | Value | Kept at |
+| --- | --- | --- |
+| Face `id` | The OS stores it in `localStorage` (`apkos_clock_face`, `apkos_clock_faces_multi`, `apkos_clock_float`). Do not rename an id | `PODS/POD.THIN/OS/Footer/clock-faces/render-tray-clock.js:22`-`30`, `clock-float.js:15` |
+| Zone index | The OS stores the position in `ZONES` (`apkos_clock_zone`). Do not reorder `ZONES` | `render-tray-clock.js:23`, `:153` |
+| Bundle | `spog-clock-faces.js`: one IIFE script, ES2020, made with esbuild | `build-faces.mjs` in the same folder |
+
 ## Audit coverage
 
-Read in full: `src/shared.ts`, `index.ts`, `palette.ts`, `lcd.ts`, `ledring.ts`, `analog.ts`, `bigben.ts`, `casio.ts`, `cat.ts`, `digital.ts`, `flip.ts`, `flu.ts`, `horizontal.ts`, `smith.ts`, `watch.ts`, both tests, `scripts/check-twins.mjs`, `package.json`, `tsconfig.json`, `display.json`, `.gitmodules`, `README.md`, and the consumer `OS/Footer/clock-faces/build-faces.mjs`.
-
-Read in part only: `src/nixie.ts`, `src/timeextreme.ts` (imports, context reads and definition). Their remaining lines are canvas drawing code. `Smith Chart/` is a separate repository.
+Line-by-line audit. Read: `README.md`, `.gitignore`, `.gitmodules`, `display.json`, `package.json`, `tsconfig.json`, `scripts/check-twins.mjs`, all 17 files in `src/`, `test/faces.test.mjs`, `test/palette.test.mjs`, and the consumer `build-faces.mjs`. Not read: `package-lock.json` (lock file), `.gitkeep` (empty). The `Smith Chart/` submodule has its own contracts page.
