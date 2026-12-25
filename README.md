@@ -29,7 +29,7 @@ A standalone Git repository, mounted as a submodule at `PODS/POD.THIN/Softapps/T
 A face is pure: `draw(g, S, { z, now, res, state })` paints into an S×S canvas box — no DOM, no globals.
 
 ### How the OS uses it
-`PODS/POD.THIN/OS/Footer/clock-faces/build-faces.mjs` bundles the face files (named one by one: digital, ledring, analog, flip, cat, casio, timeextreme, bigben, nixie, flu, horizontal, watch, smith) with esbuild into `OS/Footer/clock-faces/spog-clock-faces.js`, which assigns `window.OS.clockFaces`. The taskbar clock (`render-tray-clock.js`) and the NRC clock (`OS/Clock/nrc-time-signal/mount-nrc-clock.js`) read faces from that array. `src/index.ts` is not used by that bundle.
+`PODS/POD.THIN/OS/Footer/clock-faces/build-faces.mjs` bundles `ALL_FACES` from `src/index.ts` with esbuild into `OS/Footer/clock-faces/spog-clock-faces.js`, which assigns `window.OS.clockFaces`. The taskbar clock (`render-tray-clock.js`) and the NRC clock (`OS/Clock/nrc-time-signal/mount-nrc-clock.js`) read faces from that array.
 
 ### How SPOG uses it
 WEB.SPOG mounts this repo as a submodule at `src/ui/clock-faces` (a second checkout of the same repo, not a copy) and its CLOCK bench and TIMER wall clock import `ALL_FACES` from `src/index.ts`. The two checkouts are kept on one commit by hand; `npm run check:twins` checks it (see the wiki's ARCHITECTURE page).
@@ -65,6 +65,9 @@ The depth lives in the wiki: [Documentation/README.md](Documentation/README.md) 
 
 ## 🛣 Plans
 Plans live only in the monorepo roadmap: `Documentation/🛣Roadmap/roadmap.htm`.
+
+## 📖 Documentation
+[Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)

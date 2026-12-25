@@ -6,12 +6,12 @@ in the monorepo's `Documentation/🏛Philosophy/`; this page names what this lib
 
 ## The rules it keeps
 
-1. **A face is a pure function.** `FaceDraw = (g, S, c: FaceCtx) => void` (`src/shared.ts:159`)
+1. **A face is a pure function.** `FaceDraw = (g, S, c: FaceCtx) => void` (`src/shared.ts:168`)
    paints the time into an S×S box from what it is handed — zone, frame time, resolution, and a
-   per-window `state` bag (`FaceCtx`, `src/shared.ts:152`). No DOM, no globals. That is why the OS
+   per-window `state` bag (`FaceCtx`, `src/shared.ts:161`). No DOM, no globals. That is why the OS
    can bundle the files unedited.
 2. **One face, one file, one default export.** Each `src/<face>.ts` default-exports a `FaceDef`
-   (`src/shared.ts:162`). Shared drawing that is not a face has no default export: `src/lcd.ts` is
+   (`src/shared.ts:171`). Shared drawing that is not a face has no default export: `src/lcd.ts` is
    re-exported as the `lcd` namespace and kept out of `ALL_FACES` (`src/index.ts`).
 3. **A clock reads a real wall time.** Zones are absolute UTC offsets from one catalogue (`ZONES`,
    `src/shared.ts:19`); the local zone is matched to it from the DST-aware browser offset
@@ -28,5 +28,5 @@ in the monorepo's `Documentation/🏛Philosophy/`; this page names what this lib
 - **Two checkouts can drift.** The repo is mounted twice (root and WEB.SPOG), and only the
   routine plus `npm run check:twins` keeps them on one commit — see
   [ARCHITECTURE.md](../%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md#two-checkouts-of-one-repo).
-- **The OS bundle still names its faces.** `build-faces.mjs` keeps its own `FACES` list until it
-  reads `ALL_FACES` (handoff to the OS owner); SPOG already reads `ALL_FACES`.
+- **The built OS bundle is a committed copy.** It changes only when someone runs
+  `build-faces.mjs`, so it can be older than `src/`.

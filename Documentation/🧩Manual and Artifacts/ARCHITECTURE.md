@@ -32,7 +32,7 @@ animation (e.g. `c.state.flip`).
 
 ```
 src/<face>.ts, src/shared.ts
-   └─ PODS/POD.THIN/OS/Footer/clock-faces/build-faces.mjs   (esbuild, FACES list, IIFE)
+   └─ PODS/POD.THIN/OS/Footer/clock-faces/build-faces.mjs   (esbuild of src/index.ts ALL_FACES, IIFE)
         └─ OS/Footer/clock-faces/spog-clock-faces.js        window.OS.clockFaces, clockZones,
                                                             clockResolutions, clockLocalZoneIndex,
                                                             clockOffsetLabel, clockOffsetRowLabel
@@ -41,7 +41,8 @@ src/<face>.ts, src/shared.ts
              └─ OS/Clock/nrc-time-signal/mount-nrc-clock.js  NRC clock
 ```
 
-`src/index.ts` is not used by that bundle; it is the entry for a TypeScript consumer.
+The bundle's entry imports `ALL_FACES` from `src/index.ts`, so the OS and SPOG use one face list.
+The OS floating clock window (`OS/Footer/clock-faces/clock-float.js`, ROAD-3531) draws the same faces.
 
 ## Adding a face
 
